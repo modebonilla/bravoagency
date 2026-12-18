@@ -89,6 +89,7 @@ main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,3
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:560px){.sl{grid-template-columns:1fr 1fr}.sl input{grid-column:1/-1;grid-row:2}}
 @media(max-width:560px){.cards{grid-template-columns:1fr 1fr}.cards button{padding:9px}.cards b{font-size:14px}.cards small{font-size:12px}}
+.opt{font-size:14px;color:var(--mute);background:var(--card);border-radius:10px;padding:10px 14px;margin:-4px 0 18px}
 </style>
 <main>
   <section class="intro" id="intro">
@@ -171,9 +172,9 @@ let S=[];const ALL=[
   {id:'tieneNombre',q:'¿Tu marca o producto ya tiene nombre?',type:'one',o:['Sí','Todavía no, quiero que me ayuden a crearlo','Todavía no, lo voy a definir yo']},
   {id:'marca',q:'Nombre de tu marca o producto',type:'text',h:'Solo si ya lo tienes. Si no, déjalo vacío: no pasa nada.'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
-  {id:'correo',q:'Tu correo',type:'email',ac:'email'},
+  {id:'correo',q:'Tu correo',h:'Si no tienes o no quieres ponerlo, déjalo vacío.',type:'email',ac:'email'},
   {id:'ciudad',q:'Ciudad y país',type:'text',h:'Por ejemplo: Xalapa, México · Houston, Estados Unidos'},
-  {id:'redes',q:'Tu página web o redes sociales',type:'text',h:'Si tienes, pega los enlaces o escribe tus usuarios.'}]},
+  {id:'redes',q:'Tu página web o redes sociales',type:'text',h:'Si tienes, pega los enlaces o escribe tus usuarios. Si todavía no tienes, déjalo vacío.'}]},
  {t:'Tu producto',sub:'Cuéntanos qué va dentro del empaque.',f:[
   {id:'tipoProd',q:'¿Qué tipo de producto es?',type:'one',req:1,o:['Café','Alimento o botana','Bebida','Cosmético o cuidado personal','Suplemento','Limpieza o hogar','Ropa o accesorios','Otro']},
   {id:'producto',q:'¿Qué producto es?',type:'textarea',req:1,h:'Descríbelo con tus palabras, aunque todavía no tenga nombre. Por ejemplo: "café de altura en grano, tueste medio".'},
@@ -183,8 +184,8 @@ let S=[];const ALL=[
   {id:'variantes',q:'¿Hay sabores, aromas o versiones distintas?',type:'textarea',h:'Por ejemplo: "tueste medio y tueste oscuro" o "vainilla, fresa y chocolate".'},
   {id:'mismoDiseno',q:'¿Todas las presentaciones llevan el mismo diseño?',type:'one',o:['Sí, solo cambia el dato del tamaño o sabor','Que cada una tenga su color','Cada una con un diseño diferente','Que ustedes me recomienden']},
   {id:'diferente',q:'¿Qué hace especial a tu producto?',type:'textarea',h:'Lo que lo hace diferente de lo que ya hay en el anaquel.'},
-  {id:'historia',q:'¿Hay una historia detrás del producto?',type:'textarea',h:'Quién lo hace, de dónde viene, por qué empezaste. Muchas veces eso es lo que vende.'},
-  {id:'precio',q:'¿En cuánto lo vas a vender?',type:'text',h:'Aunque sea aproximado. Nos ayuda a que el empaque se vea del precio correcto.'},
+  {id:'historia',q:'¿Hay una historia detrás del producto?',type:'textarea',h:'Quién lo hace, de dónde viene, por qué empezaste. Muchas veces eso es lo que vende. Si no hay una historia especial, déjalo vacío.'},
+  {id:'precio',q:'¿En cuánto lo vas a vender?',type:'text',h:'Aunque sea aproximado. Nos ayuda a que el empaque se vea del precio correcto. Si todavía no lo defines, déjalo vacío.'},
   {id:'nivel',q:'¿Cómo quieres que se vea tu producto?',type:'one',o:['Accesible','Precio justo','Premium','De lujo']}]},
  {t:'Tu café',when:()=>val('tipoProd')==='Café',sub:'Estos datos le dan valor a tu café y muchos van en el empaque. Si no sabes alguno, déjalo vacío.',f:[
   {id:'cOrigen',q:'¿De dónde es tu café?',type:'text',h:'Región, municipio o finca. Por ejemplo: Coatepec, Veracruz · Finca La Esperanza.'},
@@ -200,12 +201,12 @@ let S=[];const ALL=[
  {t:'Dónde y a quién le vendes',sub:'Un empaque se diseña pensando en dónde lo van a ver y quién lo va a agarrar.',f:[
   {id:'cliente',q:'¿Quién compra tu producto?',type:'textarea',h:'Edad, gustos, si lo compra para él o para regalar.'},
   {id:'dondeVende',q:'¿Dónde se va a vender?',type:'many',o:['Mi tienda o local','Supermercados','Tiendas de especialidad o gourmet','Cafeterías y restaurantes','En línea (web, Amazon, Mercado Libre)','Mayoreo o distribuidores','Estados Unidos o exportación','Regalos de empresa','Ferias y mercados']},
-  {id:'vecinos',q:'¿Junto a qué productos va a estar?',type:'textarea',h:'Las marcas que la gente va a ver al lado del tuyo. Tu empaque tiene que destacar ahí.'},
+  {id:'vecinos',q:'¿Junto a qué productos va a estar?',type:'textarea',h:'Las marcas que la gente va a ver al lado del tuyo. Tu empaque tiene que destacar ahí. Si no sabes, déjalo vacío.'},
   {id:'sentir',q:'¿Qué quieres que piense alguien cuando vea tu empaque?',type:'many',o:['Se ve rico','Se ve de calidad','Se ve natural','Es para regalar','Es diferente','Es de aquí, de México','Es moderno','Es tradicional','Vale lo que cuesta','Lo quiero probar']}]},
  {t:'Tu empaque',sub:'Lo físico: forma, material y detalles.',f:[
   {id:'formato',q:'¿Qué tipo de empaque tienes en mente?',h:'Son ejemplos de marcas inventadas para que veas cada formato.',type:'cards',o:[['bolsa','Bolsa','De pie, con o sin válvula y cierre'],['lata','Lata','De metal o de cartón'],['caja','Caja','Plegadiza o rígida'],['frasco','Frasco','De vidrio o plástico'],['botella','Botella','Para líquidos'],['etiqueta','Solo etiqueta','Para un envase que ya tengo'],['sobre','Sobre o sachet','Porciones individuales'],['nose','No sé','Que ustedes me recomienden']]},
   {id:'tengoEmp',q:'¿Ya tienes el empaque físico o un proveedor?',type:'one',o:['Ya tengo el empaque, solo falta el diseño','Tengo proveedor, pero no el empaque','No tengo nada, necesito que me orienten']},
-  {id:'medidas',q:'Medidas del empaque',type:'textarea',h:'Alto, ancho y fondo. Si son varias presentaciones, pon las medidas de cada una. Si tu proveedor te dio una plantilla (suaje), mándala por WhatsApp.'},
+  {id:'medidas',q:'Medidas del empaque',type:'textarea',h:'Alto, ancho y fondo. Si son varias presentaciones, pon las medidas de cada una. Si tu proveedor te dio una plantilla (suaje), mándala por WhatsApp. Si todavía no las tienes, déjalo vacío.'},
   {id:'material',q:'Material',type:'many',o:['Papel kraft','Plástico mate','Plástico brillante','Metalizado','Cartón','Vidrio','Compostable o biodegradable','No sé']},
   {id:'extras',q:'¿Lleva algo de esto?',type:'many',o:['Válvula (para café)','Cierre zipper','Ventana para ver el producto','Cierre de alambre (tin tie)','Muesca para abrir fácil','Colgador','Sello de garantía']},
   {id:'impresion',q:'¿Cómo se va a imprimir?',type:'one',o:['Etiqueta pegada a un empaque liso','Impreso directo en el empaque','No sé']},
@@ -216,8 +217,8 @@ let S=[];const ALL=[
   {id:'colores',q:'Colores que te gustan para tu empaque',type:'colors',h:'Puedes elegir varios.'},
   {id:'evitar',q:'Colores que NO quieres',type:'colors',h:'Puedes elegir varios.'},
   {id:'acabados',q:'Acabados que te gustaría',type:'many',h:'Puedes elegir varios. Algunos suben el costo de impresión.',o:['Mate','Brillante','Toque suave (soft touch)','Brillo solo en algunas partes','Dorado o plateado (hot stamping)','Relieve','No sé']},
-  {id:'admiras',q:'Empaques o marcas que te gustan (de lo que sea) y por qué',type:'textarea'},
-  {id:'referencias',q:'Enlaces de referencias o inspiración',type:'textarea',h:'Pinterest, Instagram, Drive… pega aquí los enlaces.'},
+  {id:'admiras',q:'Empaques o marcas que te gustan (de lo que sea) y por qué',h:'Si no se te ocurre ninguna, déjalo vacío.',type:'textarea'},
+  {id:'referencias',q:'Enlaces de referencias o inspiración',type:'textarea',h:'Pinterest, Instagram, Drive… pega aquí los enlaces. Si no tienes, déjalo vacío.'},
   {id:'refWa',q:'¿Tienes fotos de empaques que te gusten?',type:'note',wa:'Hola, les comparto referencias de empaques que me gustan para mi brief de empaque.',h:'Mándanoslas por WhatsApp a tu contacto en Bravo. Fotos en el súper, capturas o enlaces: todo nos sirve para entender tu gusto.'},
   {id:'noQuiero',q:'¿Hay algo que definitivamente NO quieres en tu empaque?',type:'textarea'}]},
  {t:'Lo que dice tu empaque',sub:'Todo lo que tiene que ir escrito. Así nada se queda fuera a la hora de imprimir.',f:[
@@ -227,7 +228,7 @@ let S=[];const ALL=[
   {id:'infoLista',q:'¿Ya tienes los textos y la información legal?',type:'one',h:'La tabla nutrimental, los sellos y el código de barras los valida tu responsable o tu proveedor. Nosotros los acomodamos en el diseño.',o:['Sí, ya la tengo','La tengo a medias','No, necesito ayuda']}]},
  {t:'Tiempos y extras',sub:'Para organizarnos contigo.',f:[
   {id:'fecha',q:'¿Para cuándo lo necesitas?',type:'one',o:['Lo antes posible','En 2 a 3 semanas','En un mes','Sin prisa']},
-  {id:'fechaNota',q:'¿Hay alguna fecha importante?',type:'text',h:'Un lanzamiento, una feria, la fecha de entrega de tu proveedor.'},
+  {id:'fechaNota',q:'¿Hay alguna fecha importante?',type:'text',h:'Un lanzamiento, una feria, la fecha de entrega de tu proveedor. Si no hay, déjalo vacío.'},
   {id:'masCosas',q:'¿Necesitas algo más con tu empaque?',type:'many',o:['Fotos del producto','Imágenes para redes sociales','Caja para envíos','Tarjeta de agradecimiento','Exhibidor para tienda','Etiquetas de precio']},
   {id:'extra',q:'¿Algo más que debamos saber?',type:'textarea'}]}
 ];
@@ -264,7 +265,7 @@ const render=(keep)=>{
  bar.style.width=(st.step<0?0:st.step>=n?100:Math.round(st.step/n*100))+'%';
  back.hidden=st.step<0||st.step>n;
  if(st.step===-1){app.innerHTML='';next.textContent=Object.keys(st.a).length?'Continuar donde me quedé →':'Empezar →';stp.textContent='';if(Object.keys(st.a).length)app.innerHTML='<button class="link" id="reset" type="button">Empezar un brief nuevo</button>';}
- else if(st.step<n){const s=S[st.step];app.innerHTML=`<section class="step"><p class="cnt">Paso ${st.step+1} de ${n}</p><h2>${s.t}<span class="r">.</span></h2><p class="sub">${s.sub}</p>${s.f.map(field).join('')}</section>`;next.textContent=st.step===n-1?'Revisar →':'Siguiente →';stp.textContent=`${st.step+1} / ${n}`}
+ else if(st.step<n){const s=S[st.step];app.innerHTML=`<section class="step"><p class="cnt">Paso ${st.step+1} de ${n}</p><h2>${s.t}<span class="r">.</span></h2><p class="sub">${s.sub}</p>${s.f.some(isReq)?'<p class="opt">Solo lo que tiene <span class="req">*</span> es obligatorio. Si no tienes algo, déjalo vacío y sigue.</p>':'<p class="opt">Nada aquí es obligatorio. Si no tienes algo, déjalo vacío y sigue.</p>'}${s.f.map(field).join('')}</section>`;next.textContent=st.step===n-1?'Revisar →':'Siguiente →';stp.textContent=`${st.step+1} / ${n}`}
  else if(st.step===n){app.innerHTML=`<section class="step"><p class="cnt">Último paso</p><h2>Revisa tus respuestas<span class="r">.</span></h2><p class="sub">Si algo no está bien, regresa con "Atrás". Cuando estés listo, envía tu brief.</p><div class="rv">${review()}</div></section>`;next.textContent='Enviar mi brief ✓';stp.textContent=''}
  else{app.innerHTML=`<section class="done"><div class="ok">✓</div><h2>¡Listo, ${esc((val('nombre')||'').split(' ')[0]||'gracias')}!</h2><p>Recibimos tu brief. Descarga tu PDF y mándanoslo por WhatsApp para empezar a trabajar en tu empaque.</p><div class="acts"><button class="b1" id="share" type="button">Enviar PDF por WhatsApp</button><button class="b2" id="dl" type="button">Descargar PDF</button></div><div id="sendMsg"></div><button class="link" id="reset" type="button">Llenar otro brief</button></section>`;stp.textContent='';next.hidden=true;showSend()}
  if(st.step<=n)next.hidden=false;
