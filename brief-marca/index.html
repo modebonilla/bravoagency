@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Formulario en línea de Bravo Agency para que un cliente llene el brief de su logo e identidad de marca por pasos. Guarda el avance solo, permite descargar o compartir un PDF y envía las respuestas por correo. Diseño crema, negro y rojo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Montserrat:wght@500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--red:#E8372A;--bk:#101010;--bg:light-dark(#F5F3EF,#121110);--ink:light-dark(#101010,#F5F3EF);--mute:light-dark(#5E5A55,#A8A29B);--card:light-dark(#fff,#1C1B1A);--line:light-dark(rgba(16,16,16,.14),rgba(245,243,239,.16))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -64,8 +64,15 @@ main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,3
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .cards button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .cards button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,55,42,.18)}
-.cards .ill{height:70px;border-radius:8px;background:var(--card);display:grid;place-items:center;margin-bottom:10px}
-.cards .ill svg{height:46px;width:auto;color:var(--ink)}
+.cards .ill{aspect-ratio:12/7;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.cards .ill svg{width:100%;height:100%;display:block}
+.cards.sm .ill{aspect-ratio:24/11}
+.flag{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.flag::before{content:'';width:20px;height:20px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;font-size:13px;color:#fff}
+.flag[aria-pressed=true]{border-color:var(--red)}
+.flag[aria-pressed=true]::before{content:'✓';background:var(--red);border-color:var(--red)}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .cards b{display:block;font-size:15px}
 .cards small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
 .sl{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:8px 0}
@@ -84,7 +91,7 @@ main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,3
     <p class="k">Antes de diseñar, te escuchamos.</p>
     <h1>Brief de tu logo y tu marca<span class="r">.</span></h1>
     <p>Con tus respuestas vamos a diseñar un logo que se sienta tuyo y, a partir de él, toda la identidad de tu marca. No hay respuestas buenas ni malas: escribe como si nos lo platicaras.</p>
-    <div class="pills"><span>7 pasos</span><span>15 a 20 minutos</span><span>Se guarda solo</span><span>Al final descargas tu PDF</span></div>
+    <div class="pills"><span>Paso a paso</span><span>15 a 20 minutos</span><span>Se guarda solo</span><span>Al final descargas tu PDF</span></div>
   </section>
   <div id="app"></div>
 </main>
@@ -128,22 +135,25 @@ const FORMSPREE='https://formspree.io/f/xyejdnav',WA='522286146358',KEY='bravoBr
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ILL={
- letras:'<svg viewBox="0 0 120 40"><text x="60" y="29" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="currentColor">marca</text></svg>',
- combo:'<svg viewBox="0 0 140 40"><circle cx="20" cy="20" r="14" fill="#E8372A"/><text x="44" y="28" font-family="Archivo" font-weight="900" font-size="22" fill="currentColor">marca</text></svg>',
- simbolo:'<svg viewBox="0 0 40 40"><path d="M20 4 36 34H4Z" fill="#E8372A"/></svg>',
- emblema:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="3"/><text x="22" y="27" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="8.5" fill="currentColor">MARCA</text></svg>',
- monograma:'<svg viewBox="0 0 50 40"><text x="25" y="31" text-anchor="middle" font-family="Instrument Serif" font-size="34" fill="currentColor">Mb</text></svg>',
- libre:'<svg viewBox="0 0 40 40"><text x="20" y="29" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#E8372A">?</text></svg>',
- serif:'<svg viewBox="0 0 100 40"><text x="50" y="29" text-anchor="middle" font-family="Instrument Serif" font-size="30" fill="currentColor">Marca</text></svg>',
- sans:'<svg viewBox="0 0 100 40"><text x="50" y="29" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="currentColor">Marca</text></svg>',
- script:'<svg viewBox="0 0 100 40"><text x="50" y="29" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="30" fill="currentColor">Marca</text></svg>',
- display:'<svg viewBox="0 0 100 40"><text x="50" y="30" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="28" letter-spacing="-2" fill="currentColor">MARCA</text></svg>'
+ letras:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#14110F"/><text x="120" y="78" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="44" letter-spacing="-1" fill="#F3E9DC">nativa</text><text x="120" y="100" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="8.5" letter-spacing="4" fill="#C9A227">CAFÉ DE ORIGEN</text></svg>',
+ combo:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#F4EFE6"/><g transform="translate(46 70)"><ellipse rx="17" ry="23" fill="#7A3E1D" transform="rotate(-25)"/><path d="M-6 -19 C6 -8 -6 6 6 19" stroke="#F4EFE6" stroke-width="3" fill="none" transform="rotate(-25)"/></g><text x="74" y="72" font-family="Montserrat" font-weight="800" font-size="27" letter-spacing="-1" fill="#2B1B12">Cafetal</text><text x="75" y="89" font-family="Montserrat" font-weight="500" font-size="9" letter-spacing="2.4" fill="#7A3E1D">TOSTADORES · XALAPA</text></svg>',
+ simbolo:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#E8372A"/><g transform="translate(120 72)"><path d="M-38 -36 L-14 -10 L14 -10 L38 -36 L34 6 L0 40 L-34 6 Z" fill="#fff"/><path d="M-20 4 L-8 4 L-14 12Z M20 4 L8 4 L14 12Z" fill="#E8372A"/><path d="M-6 24 L6 24 L0 31Z" fill="#14110F"/></g></svg>',
+ emblema:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#1F3B2D"/><defs><path id="ec" d="M120,70 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="120" cy="70" r="56" fill="none" stroke="#E9D9B5" stroke-width="2"/><circle cx="120" cy="70" r="32" fill="none" stroke="#E9D9B5" stroke-width="1.2"/><text font-family="Montserrat" font-weight="700" font-size="10" letter-spacing="2.6" fill="#E9D9B5"><textPath href="#ec">PANADERÍA LA ESPIGA · DESDE 2019 ·</textPath></text><g stroke="#E9D9B5" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M120 92 V50"/><path d="M120 60 q-9 -4 -10 -12 M120 60 q9 -4 10 -12 M120 70 q-9 -4 -10 -12 M120 70 q9 -4 10 -12 M120 80 q-9 -4 -10 -12 M120 80 q9 -4 10 -12"/></g></svg>',
+ monograma:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#0F0F10"/><circle cx="120" cy="70" r="42" fill="none" stroke="#C9A227" stroke-width="1.5"/><text x="108" y="88" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="50" fill="#C9A227">A</text><text x="134" y="88" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="600" font-size="50" fill="#F3E9DC">v</text></svg>',
+ mascota:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#FFD43B"/><g transform="translate(78 70)"><ellipse cx="-6" cy="-20" rx="13" ry="9" fill="#fff" opacity=".9" transform="rotate(-25 -6 -20)"/><ellipse cx="10" cy="-21" rx="13" ry="9" fill="#fff" opacity=".9" transform="rotate(25 10 -21)"/><ellipse rx="24" ry="20" fill="#1C1C1C"/><path d="M-12 -18 v36 M2 -20 v40" stroke="#FFD43B" stroke-width="7"/><circle cx="14" cy="-4" r="4" fill="#fff"/><circle cx="15" cy="-4" r="2" fill="#1C1C1C"/><path d="M10 7 q5 5 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><text x="112" y="70" font-family="Montserrat" font-weight="800" font-size="26" letter-spacing="-1" fill="#1C1C1C">abejita</text><text x="113" y="87" font-family="Montserrat" font-weight="600" font-size="9" letter-spacing="2.2" fill="#1C1C1C">MIEL NATURAL</text></svg>',
+ libre:'<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice"><rect width="240" height="140" fill="#F5F3EF"/><text x="120" y="92" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="64" fill="#E8372A">?</text></svg>',
+ serif:'<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="#F4EFE6"/><text x="120" y="66" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="34" fill="#1A1A1A">Aurelia</text></svg>',
+ sans:'<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="#fff"/><text x="120" y="66" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="30" letter-spacing="-0.5" fill="#1A1A1A">aurelia</text></svg>',
+ script:'<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="#FBEDEA"/><text x="120" y="70" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="46" fill="#B0362A">Aurelia</text></svg>',
+ display:'<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="#111"/><text x="120" y="70" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="36" letter-spacing="-2" fill="#fff">AURELIA</text></svg>',
+ nose:'<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice"><rect width="240" height="110" fill="#F5F3EF"/><text x="120" y="74" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="50" fill="#E8372A">?</text></svg>'
 };
 const COLORS=[['Rojo','#E53935'],['Naranja','#FB8C00'],['Amarillo','#FDD835'],['Verde','#43A047'],['Verde olivo','#7C8B3E'],['Turquesa','#26A69A'],['Azul','#1E88E5'],['Azul marino','#1A2B4C'],['Morado','#8E24AA'],['Lila','#B39DDB'],['Rosa','#EC407A'],['Rosa palo','#F4C7C3'],['Café','#795548'],['Beige','#E8D9C0'],['Dorado','#C9A227'],['Plateado','#B0B4B8'],['Negro','#111111'],['Gris','#8A8A8A'],['Blanco','#FFFFFF']];
-const S=[
+let S=[];const ALL=[
  {t:'Tus datos',sub:'Para saber con quién estamos hablando y cómo contactarte.',f:[
   {id:'nombre',q:'Tu nombre',type:'text',req:1,ac:'name'},
-  {id:'marca',q:'Nombre de tu negocio o marca',type:'text',req:1,h:'Tal como lo usas hoy.'},
+  {id:'marca',q:'Nombre de tu negocio o marca',type:'text',req:1,reqIf:()=>!val('sinNombre'),h:'Tal como lo usas hoy. ¿Todavía no tienes nombre? Marca la casilla de abajo y te ayudamos a crearlo.'},
+  {id:'sinNombre',q:'',type:'flag',label:'Aún no tengo nombre para mi negocio'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
   {id:'correo',q:'Tu correo',type:'email',ac:'email'},
   {id:'ciudad',q:'Ciudad y país',type:'text',h:'Por ejemplo: Xalapa, México · Houston, Estados Unidos'},
@@ -154,6 +164,15 @@ const S=[
   {id:'diferente',q:'¿Qué te hace diferente de tu competencia?',type:'textarea'},
   {id:'nivel',q:'¿Cómo quieres que la gente vea tus precios?',type:'one',o:['Accesibles','Precio justo','Premium','De lujo']},
   {id:'anios',q:'¿Cuánto tiempo tiene tu negocio?',type:'one',o:['Apenas va a empezar','Menos de 1 año','1 a 5 años','Más de 5 años']}]},
+ {t:'Creemos tu nombre',when:()=>!!val('sinNombre'),sub:'Como todavía no tienes nombre, cuéntanos tus ideas. Con esto te proponemos opciones de nombre antes de diseñar el logo.',f:[
+  {id:'nIdeas',q:'¿Tienes alguna idea de nombre, aunque todavía no te convenza?',type:'textarea',h:'Escribe todas las que se te ocurran. Ninguna idea es mala.'},
+  {id:'nSentir',q:'¿Qué quieres que la gente piense o sienta al escuchar el nombre?',type:'textarea'},
+  {id:'nPalabras',q:'Palabras o cosas relacionadas con tu negocio o tu historia',type:'textarea',h:'Lugares, personas importantes, ingredientes, valores, apodos, tu ciudad… todo sirve.'},
+  {id:'nEstilo',q:'¿Qué tipo de nombre te late más?',type:'many',o:['Que diga lo que hago','Una palabra inventada','Con mi nombre o apellido','Una palabra con un significado especial','Siglas o iniciales','Que ustedes propongan']},
+  {id:'nIdioma',q:'¿En qué idioma?',type:'many',o:['Español','Inglés','Mezcla de los dos','Me da igual']},
+  {id:'nLargo',q:'¿Qué tan largo?',type:'one',o:['Corto, de una palabra','De 2 o 3 palabras','Me da igual']},
+  {id:'nAdmiras',q:'Nombres de otras marcas que te gustan (de lo que sea) y por qué',type:'textarea'},
+  {id:'nEvitar',q:'Palabras o ideas que NO quieres en el nombre',type:'textarea'}]},
  {t:'Tu cliente',sub:'El logo no es para ti: es para la gente que te va a comprar.',f:[
   {id:'cliente',q:'¿Quién es tu cliente ideal?',type:'textarea',h:'Edad, si es hombre o mujer, a qué se dedica, qué le gusta, dónde vive.'},
   {id:'problema',q:'¿Qué problema le resuelves o qué deseo le cumples?',type:'textarea'},
@@ -162,20 +181,21 @@ const S=[
   {id:'adjetivos',q:'Elige de 3 a 5 palabras que describan tu marca',type:'many',max:5,o:['Elegante','Moderna','Clásica','Divertida','Seria','Cercana','Atrevida','Minimalista','Lujosa','Natural','Tecnológica','Artesanal','Juvenil','Confiable','Femenina','Masculina','Rebelde','Cálida','Fresca','Sofisticada']},
   {id:'escalas',q:'Mueve cada barra hacia donde se acerque más tu marca',type:'sliders',o:[['Clásica','Moderna'],['Seria','Divertida'],['Sencilla','Detallada'],['Accesible','Exclusiva'],['Tranquila','Llena de energía'],['Femenina','Masculina']]}]},
  {t:'Tu logo',sub:'Aquí empieza todo. Del logo sale el resto de tu identidad.',f:[
-  {id:'textoLogo',q:'¿Qué texto exacto debe llevar el logo?',type:'text',req:1,h:'Con mayúsculas, acentos y signos tal como los quieres.'},
+  {id:'textoLogo',q:'¿Qué texto exacto debe llevar el logo?',type:'text',req:1,reqIf:()=>!val('sinNombre'),h:'Con mayúsculas, acentos y signos tal como los quieres. Si aún no tienes nombre, déjalo vacío: lo definimos juntos.'},
   {id:'slogan',q:'¿Lleva frase o slogan?',type:'text',h:'Si no tienes, déjalo vacío.'},
-  {id:'tipoLogo',q:'¿Qué tipo de logo te imaginas?',type:'cards',o:[['letras','Solo letras','El nombre con una letra especial'],['combo','Letras y símbolo','Un ícono junto al nombre'],['simbolo','Solo símbolo','Un ícono que se reconozca solo'],['emblema','Emblema o sello','El nombre dentro de una forma'],['monograma','Iniciales','Una o dos letras'],['libre','Que ustedes propongan','Confío en su criterio']]},
-  {id:'letra',q:'¿Qué estilo de letra te gusta más?',type:'cards',o:[['serif','Elegante','Clásica, con remates'],['sans','Limpia','Moderna y sencilla'],['script','Manuscrita','Como escrita a mano'],['display','Fuerte','Gruesa y llamativa'],['libre','No sé','Que ustedes propongan']]},
+  {id:'tipoLogo',q:'¿Qué tipo de logo te imaginas?',h:'Son ejemplos de marcas inventadas para que veas cada estilo. Tu logo será 100% tuyo.',type:'cards',o:[['letras','Solo letras (logotipo)','El nombre escrito con una letra especial'],['combo','Letras y símbolo (imagotipo)','Un ícono acompañando al nombre'],['simbolo','Solo símbolo (isotipo)','Un ícono que se reconoce sin leer'],['emblema','Sello o emblema','El nombre dentro de una forma, como insignia'],['monograma','Iniciales (monograma)','Una o dos letras entrelazadas'],['mascota','Con personaje o mascota','Un personaje que representa a la marca'],['libre','Que ustedes propongan','Confío en su criterio']]},
+  {id:'letra',q:'¿Qué estilo de letra te gusta más?',type:'cards',sm:1,o:[['serif','Elegante','Clásica, con remates'],['sans','Limpia','Moderna y sencilla'],['script','Manuscrita','Como escrita a mano'],['display','Fuerte','Gruesa y llamativa'],['nose','No sé','Que ustedes propongan']]},
   {id:'actual',q:'¿Ya tienes un logo?',type:'one',o:['No, es nuevo','Sí, quiero mejorarlo','Sí, quiero cambiarlo por completo']},
   {id:'actualNota',q:'Si ya tienes logo, ¿qué te gusta y qué no?',type:'textarea',h:'Si quieres conservar algo (un color, un símbolo, la forma), dinos.'},
   {id:'simbolos',q:'¿Hay algún elemento o símbolo que te gustaría que aparezca?',type:'textarea',h:'Por ejemplo: una hoja, un animal, una letra, algo de tu ciudad.'}]},
  {t:'Colores y gustos',sub:'Esto nos ayuda a no adivinar.',f:[
-  {id:'colores',q:'Colores que te gustan para tu marca',type:'colors'},
-  {id:'evitar',q:'Colores que NO quieres',type:'colors'},
+  {id:'colores',q:'Colores que te gustan para tu marca',type:'colors',h:'Puedes elegir varios.'},
+  {id:'evitar',q:'Colores que NO quieres',type:'colors',h:'Puedes elegir varios.'},
   {id:'coloresNota',q:'¿Algo más sobre colores?',type:'text',h:'Por ejemplo: "tonos tierra", "que no se vea infantil".'},
   {id:'admiras',q:'Marcas que te gustan (de lo que sea) y por qué',type:'textarea'},
   {id:'competencia',q:'¿Quién es tu competencia?',type:'textarea',h:'Nombres o enlaces. Nos sirve para diferenciarte.'},
   {id:'referencias',q:'Enlaces de referencias o inspiración',type:'textarea',h:'Pinterest, Instagram, Drive… pega aquí los enlaces.'},
+  {id:'refWa',q:'¿Tienes imágenes de logos que te gusten?',type:'note',h:'Mándanoslas por WhatsApp a tu contacto en Bravo. Capturas de pantalla, fotos o enlaces: todo nos sirve para entender tu gusto.'},
   {id:'noQuiero',q:'¿Hay algo que definitivamente NO quieres ver en tu logo?',type:'textarea'}]},
  {t:'Dónde vivirá tu marca',sub:'Con esto armamos el manual de identidad a tu medida.',f:[
   {id:'usos',q:'¿Dónde vas a usar tu logo?',type:'many',o:['Redes sociales','Página web','Letrero o fachada','Empaques o etiquetas','Tarjetas de presentación','Uniformes','Papelería','Vehículos','Anuncios impresos','Menú','Productos','Mercancía (tazas, bolsas…)']},
@@ -190,22 +210,27 @@ const val=id=>st.a[id];
 const set=(id,v)=>{st.a[id]=v;save()};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 const field=f=>{
- const v=val(f.id),h=f.h?`<span class="h">${f.h}</span>`:'';const lab=`<label class="q" for="${f.id}">${f.q}${f.req?' <span class="req">*</span>':''}</label>${h}`;
+ const v=val(f.id),h=f.h?`<span class="h">${f.h}</span>`:'';const lab=`<label class="q" for="${f.id}">${f.q}${isReq(f)?' <span class="req">*</span>':''}</label>${h}`;
  let c='';
  if(f.type==='text'||f.type==='email'||f.type==='tel')c=`<input id="${f.id}" type="${f.type}" ${f.ac?`autocomplete="${f.ac}"`:''} value="${esc(v||'')}">`;
  else if(f.type==='textarea')c=`<textarea id="${f.id}">${esc(v||'')}</textarea>`;
  else if(f.type==='one'||f.type==='many')c=`<div class="ch" id="${f.id}" role="group" aria-label="${esc(f.q)}">${f.o.map(o=>`<button type="button" data-v="${esc(o)}" aria-pressed="${f.type==='one'?v===o:(v||[]).includes(o)}">${o}</button>`).join('')}</div>`;
- else if(f.type==='cards')c=`<div class="cards" id="${f.id}" role="group" aria-label="${esc(f.q)}">${f.o.map(o=>`<button type="button" data-v="${o[1]}" aria-pressed="${v===o[1]}"><div class="ill">${ILL[o[0]]}</div><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div>`;
+ else if(f.type==='cards')c=`<div class="cards${f.sm?' sm':''}" id="${f.id}" role="group" aria-label="${esc(f.q)}">${f.o.map(o=>`<button type="button" data-v="${o[1]}" aria-pressed="${v===o[1]}"><div class="ill">${ILL[o[0]]}</div><b>${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div>`;
  else if(f.type==='sliders')c=`<div id="${f.id}">${f.o.map((o,i)=>`<div class="sl"><span>${o[0]}</span><input type="range" min="1" max="5" step="1" data-i="${i}" value="${(v||{})[i]||3}" aria-label="${o[0]} a ${o[1]}"><span>${o[1]}</span></div>`).join('')}</div>`;
  else if(f.type==='colors')c=`<div class="cols" id="${f.id}" role="group" aria-label="${esc(f.q)}">${COLORS.map(x=>`<button type="button" data-v="${x[0]}" title="${x[0]}" aria-label="${x[0]}" aria-pressed="${(v||[]).includes(x[0])}" style="background:${x[1]}"></button>`).join('')}</div><p class="h mt" id="${f.id}-sel">${(v||[]).join(', ')||'Toca los colores para elegirlos'}</p>`;
- if(f.type!=='text'&&f.type!=='email'&&f.type!=='tel'&&f.type!=='textarea')return `<div class="f" data-f="${f.id}"><span class="q" style="display:block;font-weight:700;font-size:16.5px;margin-bottom:4px">${f.q}${f.req?' <span class="req">*</span>':''}</span>${h}${c}<span class="em">Este dato es necesario.</span></div>`;
+ if(f.type==='flag')return `<div class="f" data-f="${f.id}"><button type="button" class="flag" id="${f.id}" aria-pressed="${!!v}">${f.label}</button></div>`;
+ if(f.type==='note')return `<div class="f" data-f="${f.id}"><span class="q" style="display:block;font-weight:700;font-size:16.5px;margin-bottom:4px">${f.q}</span>${h}<a class="wa-btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, les comparto referencias de logos que me gustan para mi brief de marca.')}" target="_blank" rel="noopener">Enviar referencias por WhatsApp</a></div>`;
+ if(f.type!=='text'&&f.type!=='email'&&f.type!=='tel'&&f.type!=='textarea')return `<div class="f" data-f="${f.id}"><span class="q" style="display:block;font-weight:700;font-size:16.5px;margin-bottom:4px">${f.q}${isReq(f)?' <span class="req">*</span>':''}</span>${h}${c}<span class="em">Este dato es necesario.</span></div>`;
  return `<div class="f" data-f="${f.id}">${lab}${c}<span class="em">Este dato es necesario.</span></div>`;
 };
 const app=$('app'),next=$('next'),back=$('back'),stp=$('stp'),bar=$('bar'),intro=$('intro');
-const ftype=id=>S.flatMap(s=>s.f).find(f=>f.id===id);
-const fmt=(f,v)=>{if(v==null||v===''||(Array.isArray(v)&&!v.length))return '';if(f.type==='sliders')return f.o.map((o,i)=>{const n=+((v||{})[i]||3);return `${o[0]} ← ${n}/5 → ${o[1]}`}).join('\n');if(Array.isArray(v))return v.join(', ');return String(v)};
-const review=()=>S.map(s=>`<h3>${s.t}</h3><dl>${s.f.map(f=>{const t=fmt(f,val(f.id));return `<dt>${f.q}</dt><dd>${t?esc(t):'—'}</dd>`}).join('')}</dl>`).join('');
-const render=()=>{
+const ftype=id=>ALL.flatMap(s=>s.f).find(f=>f.id===id);
+const isReq=f=>!!f.req&&(!f.reqIf||f.reqIf());
+const fmt=(f,v)=>{if(f.type==='note')return '';if(f.type==='flag')return v?'Sí':'';if(v==null||v===''||(Array.isArray(v)&&!v.length))return '';if(f.type==='sliders')return f.o.map((o,i)=>{const n=+((v||{})[i]||3);return `${o[0]} ← ${n}/5 → ${o[1]}`}).join('\n');if(Array.isArray(v))return v.join(', ');return String(v)};
+const QL=f=>f.q||f.label;
+const review=()=>S.map(s=>`<h3>${s.t}</h3><dl>${s.f.filter(f=>f.type!=='note').map(f=>{const t=fmt(f,val(f.id));return `<dt>${QL(f)}</dt><dd>${t?esc(t):'—'}</dd>`}).join('')}</dl>`).join('');
+const render=(keep)=>{
+ S=ALL.filter(x=>!x.when||x.when());if(st.step>S.length+1)st.step=S.length;
  const n=S.length;intro.hidden=st.step!==-1;
  bar.style.width=(st.step<0?0:st.step>=n?100:Math.round(st.step/n*100))+'%';
  back.hidden=st.step<0||st.step>n;
@@ -214,11 +239,12 @@ const render=()=>{
  else if(st.step===n){app.innerHTML=`<section class="step"><p class="cnt">Último paso</p><h2>Revisa tus respuestas<span class="r">.</span></h2><p class="sub">Si algo no está bien, regresa con "Atrás". Cuando estés listo, envía tu brief.</p><div class="rv">${review()}</div></section>`;next.textContent='Enviar mi brief ✓';stp.textContent=''}
  else{app.innerHTML=`<section class="done"><div class="ok">✓</div><h2>¡Listo, ${esc((val('nombre')||'').split(' ')[0]||'gracias')}!</h2><p>Recibimos tu brief. Descarga tu PDF y mándanoslo por WhatsApp para empezar a trabajar en tu marca.</p><div class="acts"><button class="b1" id="share" type="button">Enviar PDF por WhatsApp</button><button class="b2" id="dl" type="button">Descargar PDF</button></div><div id="sendMsg"></div><button class="link" id="reset" type="button">Llenar otro brief</button></section>`;stp.textContent='';next.hidden=true;showSend()}
  if(st.step<=n)next.hidden=false;
- scrollTo({top:0,behavior:'smooth'});
+ if(!keep)scrollTo({top:0,behavior:'smooth'});
 };
-const validate=()=>{const s=S[st.step];let ok=true,first=null;s.f.forEach(f=>{if(!f.req)return;const v=val(f.id);const bad=!v||(Array.isArray(v)&&!v.length)||!String(v).trim();const el=app.querySelector(`[data-f="${f.id}"]`);el.classList.toggle('err',bad);if(bad&&!first)first=el;if(bad)ok=false});if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return ok};
+const validate=()=>{const s=S[st.step];let ok=true,first=null;s.f.forEach(f=>{if(!isReq(f))return;const v=val(f.id);const bad=!v||(Array.isArray(v)&&!v.length)||!String(v).trim();const el=app.querySelector(`[data-f="${f.id}"]`);el.classList.toggle('err',bad);if(bad&&!first)first=el;if(bad)ok=false});if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return ok};
 app.addEventListener('input',e=>{const t=e.target;if(t.matches('input[type=range]')){const id=t.closest('[id]').id;const o=Object.assign({},val(id)||{});o[t.dataset.i]=t.value;set(id,o);return}if(t.id&&ftype(t.id)){set(t.id,t.value);t.closest('.f').classList.remove('err')}});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('flag')){set(b.id,!val(b.id));render(true);return}
  if(b.id==='reset'){$('dlg').classList.add('on');$('dlgn').focus();return}
  if(b.id==='dl'){makePdf().then(p=>p&&p.doc.save(p.name));return}
  if(b.id==='share'){sharePdf();return}
@@ -235,7 +261,7 @@ let sendState='idle';
 const showSend=()=>{const m=$('sendMsg');if(!m)return;m.innerHTML=sendState==='ok'||st.sent?'<p class="msg">✓ También nos llegó una copia a nuestro correo.</p>':sendState==='err'?'<p class="msg bad">No pudimos enviar la copia por correo (puede ser tu conexión). Tus respuestas siguen guardadas. <button class="link" id="retry" type="button">Intentar de nuevo</button> o manda el PDF por WhatsApp.</p>':sendState==='busy'?'<p class="msg">Enviando una copia a Bravo…</p>':''};
 const send=async()=>{if(st.sent){sendState='ok';showSend();return}sendState='busy';showSend();
  try{const fd=new FormData();fd.append('_subject','Nuevo brief de marca: '+(val('marca')||'sin nombre'));if(val('correo'))fd.append('email',val('correo'));
-  S.forEach(s=>s.f.forEach(f=>fd.append(`${s.t} · ${f.q}`,fmt(f,val(f.id))||'—')));
+  S.forEach(s=>s.f.filter(f=>f.type!=='note').forEach(f=>fd.append(`${s.t} · ${QL(f)}`,fmt(f,val(f.id))||'—')));
   if(/TU_ID/.test(FORMSPREE))throw 0;
   const r=await fetch(FORMSPREE,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;
   st.sent=true;save();sendState='ok'}catch(e){sendState='err'}showSend()};
@@ -243,9 +269,9 @@ const makePdf=async()=>{if(!window.jspdf){alertMsg('No se pudo crear el PDF. Rev
  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),W=595,M=48,CW=W-M*2;let y=0;
  const head=()=>{doc.setFillColor(232,55,42);doc.rect(0,0,W,86,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(26);doc.text('bravo!',M,52);doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Brief de logo e identidad de marca',W-M,40,{align:'right'});doc.text(new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),W-M,56,{align:'right'});y=120};
  const need=h=>{if(y+h>800){doc.addPage();head()}};
- head();doc.setTextColor(16,16,16);doc.setFont('helvetica','bold');doc.setFontSize(24);doc.text(doc.splitTextToSize(val('marca')||'Mi marca',CW),M,y);y+=34;
+ head();doc.setTextColor(16,16,16);doc.setFont('helvetica','bold');doc.setFontSize(24);doc.text(doc.splitTextToSize(val('marca')||(val('sinNombre')?'Marca nueva (sin nombre aún)':'Mi marca'),CW),M,y);y+=34;
  S.forEach(s=>{need(60);doc.setFillColor(16,16,16);doc.rect(M,y-12,4,18,'F');doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(16,16,16);doc.text(s.t,M+12,y+2);y+=24;
-  s.f.forEach(f=>{const t=fmt(f,val(f.id))||'—';const q=doc.splitTextToSize(f.q,CW),a=doc.splitTextToSize(t,CW);need(q.length*12+a.length*14+14);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(232,55,42);doc.text(q,M,y);y+=q.length*12+2;doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(30,30,30);a.forEach(l=>{need(14);doc.text(l,M,y);y+=14});y+=8});y+=10});
+  s.f.filter(f=>f.type!=='note').forEach(f=>{const t=fmt(f,val(f.id))||'—';const q=doc.splitTextToSize(QL(f),CW),a=doc.splitTextToSize(t,CW);need(q.length*12+a.length*14+14);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(232,55,42);doc.text(q,M,y);y+=q.length*12+2;doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(30,30,30);a.forEach(l=>{need(14);doc.text(l,M,y);y+=14});y+=8});y+=10});
  const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8.5);doc.setTextColor(140,140,140);doc.text('Bravo Agency · somosbravoagency.com · WhatsApp +52 228 614 6358',M,826);doc.text(i+' / '+pages,W-M,826,{align:'right'})}
  const name=('Brief de marca '+(val('marca')||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.pdf';return {doc,name}};
 const alertMsg=t=>{const m=$('sendMsg');if(m)m.innerHTML=`<p class="msg bad">${esc(t)}</p>`};
