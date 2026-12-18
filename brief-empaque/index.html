@@ -28,6 +28,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .in{max-width:860px;margin:0 auto;padding:14px clamp(18px,4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:14px}
 .top svg{width:92px;height:23px;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}.bt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;white-space:nowrap}
+@media(max-width:420px){.top .sv #svt{display:none}}
+.que{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;max-width:620px}.que li{background:var(--card);border-radius:12px;padding:12px 16px;font-size:16px}.que li b{color:var(--red);margin-right:6px}
 .sv{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .sv i{width:8px;height:8px;border-radius:50%;background:#1a9e55;display:inline-block}
 .sv.busy i{background:#e0a100}
@@ -35,7 +38,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .bar span{display:block;height:100%;width:0;background:var(--red);transition:width .5s cubic-bezier(.2,.8,.2,1)}
 </style>
 <header class="top">
-  <div class="in"><svg aria-label="bravo!"><use href="#logo"/></svg><span class="sv" id="sv"><i></i><span id="svt">Tu avance se guarda solo</span></span></div>
+  <div class="in"><span class="brand"><svg aria-label="bravo!"><use href="#logo"/></svg><b class="bt">Brief de empaque</b></span><span class="sv" id="sv"><i></i><span id="svt">Tu avance se guarda solo</span></span></div>
   <div class="bar"><span id="bar"></span></div>
 </header>
 
@@ -89,10 +92,16 @@ main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,3
 </style>
 <main>
   <section class="intro" id="intro">
-    <p class="k">Antes de diseñar, te escuchamos.</p>
-    <h1>Brief para el diseño de tu empaque<span class="r">.</span></h1>
-    <p>Tu empaque es tu mejor vendedor: está en el anaquel cuando tú no estás. Con tus respuestas vamos a diseñar un empaque que se vea bien, que se entienda rápido y que la gente quiera llevarse. Escribe como si nos lo platicaras.</p>
-    <div class="pills"><span>Paso a paso</span><span>15 a 20 minutos</span><span>Se guarda solo</span><span>Al final descargas tu PDF</span></div>
+    <p class="k">Brief de diseño de empaque</p>
+    <h1>Vamos a diseñar el empaque de tu producto<span class="r">.</span></h1>
+    <p>Este brief nos ayuda a entender tu producto y el estilo que te gusta, para diseñar un empaque que se vea bien en el anaquel y que la gente quiera llevarse. Sirve para cualquier producto: café, comida, bebidas, cosméticos y más.</p>
+    <ul class="que">
+      <li><b>1</b>Qué producto es y en qué presentaciones lo vendes</li>
+      <li><b>2</b>Dónde se vende y quién lo compra</li>
+      <li><b>3</b>Qué tipo de empaque y qué estilo te gustan</li>
+      <li><b>4</b>Qué información tiene que llevar impresa</li>
+    </ul>
+    <div class="pills"><span>10 a 15 minutos</span><span>Se guarda solo</span><span>Si no sabes algo, sáltalo</span><span>Al final descargas tu PDF</span></div>
   </section>
   <div id="app"></div>
 </main>
@@ -157,9 +166,9 @@ const ILL={
 };
 const COLORS=[['Rojo','#E53935'],['Naranja','#FB8C00'],['Amarillo','#FDD835'],['Verde','#43A047'],['Verde olivo','#7C8B3E'],['Turquesa','#26A69A'],['Azul','#1E88E5'],['Azul marino','#1A2B4C'],['Morado','#8E24AA'],['Lila','#B39DDB'],['Rosa','#EC407A'],['Rosa palo','#F4C7C3'],['Café','#795548'],['Beige','#E8D9C0'],['Dorado','#C9A227'],['Plateado','#B0B4B8'],['Negro','#111111'],['Gris','#8A8A8A'],['Blanco','#FFFFFF']];
 let S=[];const ALL=[
- {t:'Tus datos',sub:'Para saber con quién estamos hablando y cómo contactarte.',f:[
+ {t:'Tus datos',sub:'Solo para saber con quién hablamos y cómo mandarte las propuestas.',f:[
   {id:'nombre',q:'Tu nombre',type:'text',req:1,ac:'name'},
-  {id:'marca',q:'Nombre de tu marca',type:'text',req:1},
+  {id:'marca',q:'Nombre de tu marca o producto',type:'text',h:'Si todavía no tiene nombre, déjalo vacío. No pasa nada.'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
   {id:'correo',q:'Tu correo',type:'email',ac:'email'},
   {id:'ciudad',q:'Ciudad y país',type:'text',h:'Por ejemplo: Xalapa, México · Houston, Estados Unidos'},
@@ -167,7 +176,11 @@ let S=[];const ALL=[
  {t:'Tu producto',sub:'Cuéntanos qué va dentro del empaque.',f:[
   {id:'tipoProd',q:'¿Qué tipo de producto es?',type:'one',req:1,o:['Café','Alimento o botana','Bebida','Cosmético o cuidado personal','Suplemento','Limpieza o hogar','Ropa o accesorios','Otro']},
   {id:'producto',q:'¿Cómo se llama el producto y qué es exactamente?',type:'textarea',req:1,h:'Por ejemplo: "Café de altura Cafetal, tueste medio, en grano".'},
-  {id:'versiones',q:'¿Cuántas versiones necesitas?',type:'textarea',h:'Sabores, tamaños o presentaciones. Por ejemplo: "3 tuestes en bolsa de 340 g y 1 de 1 kg".'},
+  {id:'medida',q:'¿Cómo se vende tu producto?',type:'one',o:['Por peso (gramos o kilos)','Por volumen (mililitros o litros)','Por piezas','Por tamaño (chico, mediano, grande)','Otro']},
+  {id:'nPres',q:'¿Cuántas presentaciones va a tener?',type:'one',h:'Cada tamaño, sabor o versión que lleve su propio empaque.',o:['Solo 1','2','3','4','5 o más','Todavía no sé']},
+  {id:'presentaciones',q:'Escribe cada presentación',type:'textarea',h:'Una por renglón. Por ejemplo: "Bolsa de 250 g · Bolsa de 1 kg" o "Botella de 500 ml · Galón de 4 litros" o "Caja con 6 piezas · Caja con 12 piezas".'},
+  {id:'variantes',q:'¿Hay sabores, aromas o versiones distintas?',type:'textarea',h:'Por ejemplo: "tueste medio y tueste oscuro" o "vainilla, fresa y chocolate".'},
+  {id:'mismoDiseno',q:'¿Todas las presentaciones llevan el mismo diseño?',type:'one',o:['Sí, solo cambia el dato del tamaño o sabor','Que cada una tenga su color','Cada una con un diseño diferente','Que ustedes me recomienden']},
   {id:'diferente',q:'¿Qué hace especial a tu producto?',type:'textarea',h:'Lo que lo hace diferente de lo que ya hay en el anaquel.'},
   {id:'historia',q:'¿Hay una historia detrás del producto?',type:'textarea',h:'Quién lo hace, de dónde viene, por qué empezaste. Muchas veces eso es lo que vende.'},
   {id:'precio',q:'¿En cuánto lo vas a vender?',type:'text',h:'Aunque sea aproximado. Nos ayuda a que el empaque se vea del precio correcto.'},
@@ -182,7 +195,6 @@ let S=[];const ALL=[
   {id:'cNotas',q:'Notas de sabor',type:'text',h:'Por ejemplo: chocolate, caramelo, frutos rojos, cítricos.'},
   {id:'cSellos',q:'¿Tiene alguna certificación o reconocimiento?',type:'many',o:['Orgánico','Comercio justo','Rainforest Alliance','Denominación de Origen Café Veracruz','Café de especialidad (con puntaje)','Premios o concursos','Ninguna']},
   {id:'cPuntaje',q:'Si tiene puntaje de catación, ¿cuál es?',type:'text',h:'Por ejemplo: 86 puntos SCA.'},
-  {id:'cPeso',q:'Contenido neto',type:'many',o:['250 g','340 g (12 oz)','454 g (1 lb)','500 g','1 kg','Otro']},
   {id:'cPrep',q:'¿Para qué método lo recomiendas?',type:'many',o:['Espresso','Cafetera de goteo','Prensa francesa','V60 o Chemex','Moka (italiana)','Cold brew','Olla']}]},
  {t:'Dónde y a quién le vendes',sub:'Un empaque se diseña pensando en dónde lo van a ver y quién lo va a agarrar.',f:[
   {id:'cliente',q:'¿Quién compra tu producto?',type:'textarea',h:'Edad, gustos, si lo compra para él o para regalar.'},
@@ -192,7 +204,7 @@ let S=[];const ALL=[
  {t:'Tu empaque',sub:'Lo físico: forma, material y detalles.',f:[
   {id:'formato',q:'¿Qué tipo de empaque tienes en mente?',h:'Son ejemplos de marcas inventadas para que veas cada formato.',type:'cards',o:[['bolsa','Bolsa','De pie, con o sin válvula y cierre'],['lata','Lata','De metal o de cartón'],['caja','Caja','Plegadiza o rígida'],['frasco','Frasco','De vidrio o plástico'],['botella','Botella','Para líquidos'],['etiqueta','Solo etiqueta','Para un envase que ya tengo'],['sobre','Sobre o sachet','Porciones individuales'],['nose','No sé','Que ustedes me recomienden']]},
   {id:'tengoEmp',q:'¿Ya tienes el empaque físico o un proveedor?',type:'one',o:['Ya tengo el empaque, solo falta el diseño','Tengo proveedor, pero no el empaque','No tengo nada, necesito que me orienten']},
-  {id:'medidas',q:'Medidas del empaque',type:'text',h:'Alto, ancho y fondo. Si tu proveedor te dio una plantilla (suaje), mándala por WhatsApp.'},
+  {id:'medidas',q:'Medidas del empaque',type:'textarea',h:'Alto, ancho y fondo. Si son varias presentaciones, pon las medidas de cada una. Si tu proveedor te dio una plantilla (suaje), mándala por WhatsApp.'},
   {id:'material',q:'Material',type:'many',o:['Papel kraft','Plástico mate','Plástico brillante','Metalizado','Cartón','Vidrio','Compostable o biodegradable','No sé']},
   {id:'extras',q:'¿Lleva algo de esto?',type:'many',o:['Válvula (para café)','Cierre zipper','Ventana para ver el producto','Cierre de alambre (tin tie)','Muesca para abrir fácil','Colgador','Sello de garantía']},
   {id:'impresion',q:'¿Cómo se va a imprimir?',type:'one',o:['Etiqueta pegada a un empaque liso','Impreso directo en el empaque','No sé']},
