@@ -153,7 +153,7 @@ const COLORS=[['Rojo','#E53935'],['Naranja','#FB8C00'],['Amarillo','#FDD835'],['
 let S=[];const ALL=[
  {t:'Tus datos',sub:'Para saber con quién estamos hablando y cómo contactarte.',f:[
   {id:'nombre',q:'Tu nombre',type:'text',req:1,ac:'name'},
-  {id:'marca',q:'Nombre de tu negocio o marca',type:'text',req:1,reqIf:()=>!val('sinNombre'),h:'Tal como lo usas hoy. ¿Todavía no tienes nombre? Marca la casilla de abajo y te ayudamos a crearlo.'},
+  {id:'marca',q:'Nombre de tu negocio o marca',type:'text',h:'Si ya lo tienes, escríbelo tal como lo usas. Si todavía no tienes nombre, déjalo vacío y marca la casilla de abajo: te ayudamos a crearlo.'},
   {id:'sinNombre',q:'',type:'flag',label:'Aún no tengo nombre para mi negocio'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
   {id:'correo',q:'Tu correo',h:'Si no tienes o no quieres ponerlo, déjalo vacío.',type:'email',ac:'email'},
@@ -182,7 +182,7 @@ let S=[];const ALL=[
   {id:'adjetivos',q:'Elige de 3 a 5 palabras que describan tu marca',type:'many',max:5,o:['Elegante','Moderna','Clásica','Divertida','Seria','Cercana','Atrevida','Minimalista','Lujosa','Natural','Tecnológica','Artesanal','Juvenil','Confiable','Femenina','Masculina','Rebelde','Cálida','Fresca','Sofisticada']},
   {id:'escalas',q:'Mueve cada barra hacia donde se acerque más tu marca',type:'sliders',o:[['Clásica','Moderna'],['Seria','Divertida'],['Sencilla','Detallada'],['Accesible','Exclusiva'],['Tranquila','Llena de energía'],['Femenina','Masculina']]}]},
  {t:'Tu logo',sub:'Aquí empieza todo. Del logo sale el resto de tu identidad.',f:[
-  {id:'textoLogo',q:'¿Qué texto exacto debe llevar el logo?',type:'text',req:1,reqIf:()=>!val('sinNombre'),h:'Con mayúsculas, acentos y signos tal como los quieres. Si aún no tienes nombre, déjalo vacío: lo definimos juntos.'},
+  {id:'textoLogo',q:'¿Qué texto exacto debe llevar el logo?',type:'text',h:'Con mayúsculas, acentos y signos tal como los quieres. Si aún no tienes nombre, déjalo vacío: lo definimos juntos.'},
   {id:'slogan',q:'¿Lleva frase o slogan?',type:'text',h:'Si no tienes, déjalo vacío.'},
   {id:'tipoLogo',q:'¿Qué tipo de logo te imaginas?',h:'Son ejemplos de marcas inventadas para que veas cada estilo. Tu logo será 100% tuyo.',type:'cards',o:[['letras','Solo letras (logotipo)','El nombre escrito con una letra especial'],['combo','Letras y símbolo (imagotipo)','Un ícono acompañando al nombre'],['simbolo','Solo símbolo (isotipo)','Un ícono que se reconoce sin leer'],['emblema','Sello o emblema','El nombre dentro de una forma, como insignia'],['monograma','Iniciales (monograma)','Una o dos letras entrelazadas'],['mascota','Con personaje o mascota','Un personaje que representa a la marca'],['libre','Que ustedes propongan','Confío en su criterio']]},
   {id:'letra',q:'¿Qué estilo de letra te gusta más?',type:'cards',sm:1,o:[['serif','Elegante','Clásica, con remates'],['sans','Limpia','Moderna y sencilla'],['script','Manuscrita','Como escrita a mano'],['display','Fuerte','Gruesa y llamativa'],['nose','No sé','Que ustedes propongan']]},
