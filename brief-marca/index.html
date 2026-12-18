@@ -85,13 +85,14 @@ main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,3
 .f .mt{margin-top:12px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:560px){.sl{grid-template-columns:1fr 1fr}.sl input{grid-column:1/-1;grid-row:2}}
+.opt{font-size:14px;color:var(--mute);background:var(--card);border-radius:10px;padding:10px 14px;margin:-4px 0 18px}
 </style>
 <main>
   <section class="intro" id="intro">
     <p class="k">Antes de diseñar, te escuchamos.</p>
     <h1>Brief de tu logo y tu marca<span class="r">.</span></h1>
     <p>Con tus respuestas vamos a diseñar un logo que se sienta tuyo y, a partir de él, toda la identidad de tu marca. No hay respuestas buenas ni malas: escribe como si nos lo platicaras.</p>
-    <div class="pills"><span>Paso a paso</span><span>15 a 20 minutos</span><span>Se guarda solo</span><span>Al final descargas tu PDF</span></div>
+    <div class="pills"><span>Paso a paso</span><span>15 a 20 minutos</span><span>Se guarda solo</span><span>Si no tienes algo, déjalo vacío</span><span>Al final descargas tu PDF</span></div>
   </section>
   <div id="app"></div>
 </main>
@@ -155,12 +156,12 @@ let S=[];const ALL=[
   {id:'marca',q:'Nombre de tu negocio o marca',type:'text',req:1,reqIf:()=>!val('sinNombre'),h:'Tal como lo usas hoy. ¿Todavía no tienes nombre? Marca la casilla de abajo y te ayudamos a crearlo.'},
   {id:'sinNombre',q:'',type:'flag',label:'Aún no tengo nombre para mi negocio'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
-  {id:'correo',q:'Tu correo',type:'email',ac:'email'},
+  {id:'correo',q:'Tu correo',h:'Si no tienes o no quieres ponerlo, déjalo vacío.',type:'email',ac:'email'},
   {id:'ciudad',q:'Ciudad y país',type:'text',h:'Por ejemplo: Xalapa, México · Houston, Estados Unidos'},
-  {id:'redes',q:'Tu página web o redes sociales',type:'text',h:'Si tienes, pega los enlaces o escribe tus usuarios.'}]},
+  {id:'redes',q:'Tu página web o redes sociales',type:'text',h:'Si tienes, pega los enlaces o escribe tus usuarios. Si todavía no tienes, déjalo vacío.'}]},
  {t:'Tu negocio',sub:'Cuéntanos qué haces, como se lo contarías a un amigo.',f:[
   {id:'queVendes',q:'¿Qué vendes o qué servicio das?',type:'textarea',req:1},
-  {id:'historia',q:'¿Cómo nació tu negocio y por qué se llama así?',type:'textarea',h:'La historia detrás del nombre muchas veces es la mejor idea para el logo.'},
+  {id:'historia',q:'¿Cómo nació tu negocio y por qué se llama así?',type:'textarea',h:'La historia detrás del nombre muchas veces es la mejor idea para el logo. Si no hay una historia especial, déjalo vacío.'},
   {id:'diferente',q:'¿Qué te hace diferente de tu competencia?',type:'textarea'},
   {id:'nivel',q:'¿Cómo quieres que la gente vea tus precios?',type:'one',o:['Accesibles','Precio justo','Premium','De lujo']},
   {id:'anios',q:'¿Cuánto tiempo tiene tu negocio?',type:'one',o:['Apenas va a empezar','Menos de 1 año','1 a 5 años','Más de 5 años']}]},
@@ -186,15 +187,15 @@ let S=[];const ALL=[
   {id:'tipoLogo',q:'¿Qué tipo de logo te imaginas?',h:'Son ejemplos de marcas inventadas para que veas cada estilo. Tu logo será 100% tuyo.',type:'cards',o:[['letras','Solo letras (logotipo)','El nombre escrito con una letra especial'],['combo','Letras y símbolo (imagotipo)','Un ícono acompañando al nombre'],['simbolo','Solo símbolo (isotipo)','Un ícono que se reconoce sin leer'],['emblema','Sello o emblema','El nombre dentro de una forma, como insignia'],['monograma','Iniciales (monograma)','Una o dos letras entrelazadas'],['mascota','Con personaje o mascota','Un personaje que representa a la marca'],['libre','Que ustedes propongan','Confío en su criterio']]},
   {id:'letra',q:'¿Qué estilo de letra te gusta más?',type:'cards',sm:1,o:[['serif','Elegante','Clásica, con remates'],['sans','Limpia','Moderna y sencilla'],['script','Manuscrita','Como escrita a mano'],['display','Fuerte','Gruesa y llamativa'],['nose','No sé','Que ustedes propongan']]},
   {id:'actual',q:'¿Ya tienes un logo?',type:'one',o:['No, es nuevo','Sí, quiero mejorarlo','Sí, quiero cambiarlo por completo']},
-  {id:'actualNota',q:'Si ya tienes logo, ¿qué te gusta y qué no?',type:'textarea',h:'Si quieres conservar algo (un color, un símbolo, la forma), dinos.'},
-  {id:'simbolos',q:'¿Hay algún elemento o símbolo que te gustaría que aparezca?',type:'textarea',h:'Por ejemplo: una hoja, un animal, una letra, algo de tu ciudad.'}]},
+  {id:'actualNota',q:'Si ya tienes logo, ¿qué te gusta y qué no?',type:'textarea',h:'Si quieres conservar algo (un color, un símbolo, la forma), dinos. Si no tienes logo, déjalo vacío.'},
+  {id:'simbolos',q:'¿Hay algún elemento o símbolo que te gustaría que aparezca?',type:'textarea',h:'Por ejemplo: una hoja, un animal, una letra, algo de tu ciudad. Si no se te ocurre nada, déjalo vacío.'}]},
  {t:'Colores y gustos',sub:'Esto nos ayuda a no adivinar.',f:[
   {id:'colores',q:'Colores que te gustan para tu marca',type:'colors',h:'Puedes elegir varios.'},
   {id:'evitar',q:'Colores que NO quieres',type:'colors',h:'Puedes elegir varios.'},
   {id:'coloresNota',q:'¿Algo más sobre colores?',type:'text',h:'Por ejemplo: "tonos tierra", "que no se vea infantil".'},
-  {id:'admiras',q:'Marcas que te gustan (de lo que sea) y por qué',type:'textarea'},
-  {id:'competencia',q:'¿Quién es tu competencia?',type:'textarea',h:'Nombres o enlaces. Nos sirve para diferenciarte.'},
-  {id:'referencias',q:'Enlaces de referencias o inspiración',type:'textarea',h:'Pinterest, Instagram, Drive… pega aquí los enlaces.'},
+  {id:'admiras',q:'Marcas que te gustan (de lo que sea) y por qué',h:'Si no se te ocurre ninguna, déjalo vacío.',type:'textarea'},
+  {id:'competencia',q:'¿Quién es tu competencia?',type:'textarea',h:'Nombres o enlaces. Nos sirve para diferenciarte. Si no sabes, déjalo vacío.'},
+  {id:'referencias',q:'Enlaces de referencias o inspiración',type:'textarea',h:'Pinterest, Instagram, Drive… pega aquí los enlaces. Si no tienes, déjalo vacío.'},
   {id:'refWa',q:'¿Tienes imágenes de logos que te gusten?',type:'note',h:'Mándanoslas por WhatsApp a tu contacto en Bravo. Capturas de pantalla, fotos o enlaces: todo nos sirve para entender tu gusto.'},
   {id:'noQuiero',q:'¿Hay algo que definitivamente NO quieres ver en tu logo?',type:'textarea'}]},
  {t:'Dónde vivirá tu marca',sub:'Con esto armamos el manual de identidad a tu medida.',f:[
@@ -235,7 +236,7 @@ const render=(keep)=>{
  bar.style.width=(st.step<0?0:st.step>=n?100:Math.round(st.step/n*100))+'%';
  back.hidden=st.step<0||st.step>n;
  if(st.step===-1){app.innerHTML='';next.textContent=Object.keys(st.a).length?'Continuar donde me quedé →':'Empezar →';stp.textContent='';if(Object.keys(st.a).length)app.innerHTML='<button class="link" id="reset" type="button">Empezar un brief nuevo</button>';}
- else if(st.step<n){const s=S[st.step];app.innerHTML=`<section class="step"><p class="cnt">Paso ${st.step+1} de ${n}</p><h2>${s.t}<span class="r">.</span></h2><p class="sub">${s.sub}</p>${s.f.map(field).join('')}</section>`;next.textContent=st.step===n-1?'Revisar →':'Siguiente →';stp.textContent=`${st.step+1} / ${n}`}
+ else if(st.step<n){const s=S[st.step];app.innerHTML=`<section class="step"><p class="cnt">Paso ${st.step+1} de ${n}</p><h2>${s.t}<span class="r">.</span></h2><p class="sub">${s.sub}</p>${s.f.some(isReq)?'<p class="opt">Solo lo que tiene <span class="req">*</span> es obligatorio. Si no tienes algo, déjalo vacío y sigue.</p>':'<p class="opt">Nada aquí es obligatorio. Si no tienes algo, déjalo vacío y sigue.</p>'}${s.f.map(field).join('')}</section>`;next.textContent=st.step===n-1?'Revisar →':'Siguiente →';stp.textContent=`${st.step+1} / ${n}`}
  else if(st.step===n){app.innerHTML=`<section class="step"><p class="cnt">Último paso</p><h2>Revisa tus respuestas<span class="r">.</span></h2><p class="sub">Si algo no está bien, regresa con "Atrás". Cuando estés listo, envía tu brief.</p><div class="rv">${review()}</div></section>`;next.textContent='Enviar mi brief ✓';stp.textContent=''}
  else{app.innerHTML=`<section class="done"><div class="ok">✓</div><h2>¡Listo, ${esc((val('nombre')||'').split(' ')[0]||'gracias')}!</h2><p>Recibimos tu brief. Descarga tu PDF y mándanoslo por WhatsApp para empezar a trabajar en tu marca.</p><div class="acts"><button class="b1" id="share" type="button">Enviar PDF por WhatsApp</button><button class="b2" id="dl" type="button">Descargar PDF</button></div><div id="sendMsg"></div><button class="link" id="reset" type="button">Llenar otro brief</button></section>`;stp.textContent='';next.hidden=true;showSend()}
  if(st.step<=n)next.hidden=false;
