@@ -168,14 +168,15 @@ const COLORS=[['Rojo','#E53935'],['Naranja','#FB8C00'],['Amarillo','#FDD835'],['
 let S=[];const ALL=[
  {t:'Tus datos',sub:'Solo para saber con quién hablamos y cómo mandarte las propuestas.',f:[
   {id:'nombre',q:'Tu nombre',type:'text',req:1,ac:'name'},
-  {id:'marca',q:'Nombre de tu marca o producto',type:'text',h:'Si todavía no tiene nombre, déjalo vacío. No pasa nada.'},
+  {id:'tieneNombre',q:'¿Tu marca o producto ya tiene nombre?',type:'one',o:['Sí','Todavía no, quiero que me ayuden a crearlo','Todavía no, lo voy a definir yo']},
+  {id:'marca',q:'Nombre de tu marca o producto',type:'text',h:'Solo si ya lo tienes. Si no, déjalo vacío: no pasa nada.'},
   {id:'whatsapp',q:'Tu WhatsApp',type:'tel',req:1,ac:'tel'},
   {id:'correo',q:'Tu correo',type:'email',ac:'email'},
   {id:'ciudad',q:'Ciudad y país',type:'text',h:'Por ejemplo: Xalapa, México · Houston, Estados Unidos'},
   {id:'redes',q:'Tu página web o redes sociales',type:'text',h:'Si tienes, pega los enlaces o escribe tus usuarios.'}]},
  {t:'Tu producto',sub:'Cuéntanos qué va dentro del empaque.',f:[
   {id:'tipoProd',q:'¿Qué tipo de producto es?',type:'one',req:1,o:['Café','Alimento o botana','Bebida','Cosmético o cuidado personal','Suplemento','Limpieza o hogar','Ropa o accesorios','Otro']},
-  {id:'producto',q:'¿Cómo se llama el producto y qué es exactamente?',type:'textarea',req:1,h:'Por ejemplo: "Café de altura Cafetal, tueste medio, en grano".'},
+  {id:'producto',q:'¿Qué producto es?',type:'textarea',req:1,h:'Descríbelo con tus palabras, aunque todavía no tenga nombre. Por ejemplo: "café de altura en grano, tueste medio".'},
   {id:'medida',q:'¿Cómo se vende tu producto?',type:'one',o:['Por peso (gramos o kilos)','Por volumen (mililitros o litros)','Por piezas','Por tamaño (chico, mediano, grande)','Otro']},
   {id:'nPres',q:'¿Cuántas presentaciones va a tener?',type:'one',h:'Cada tamaño, sabor o versión que lleve su propio empaque.',o:['Solo 1','2','3','4','5 o más','Todavía no sé']},
   {id:'presentaciones',q:'Escribe cada presentación',type:'textarea',h:'Una por renglón. Por ejemplo: "Bolsa de 250 g · Bolsa de 1 kg" o "Botella de 500 ml · Galón de 4 litros" o "Caja con 6 piezas · Caja con 12 piezas".'},
